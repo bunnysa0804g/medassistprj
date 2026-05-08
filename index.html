@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MedAssist – AI-powered symptom checker. Get preliminary health insights based on your symptoms." />
+  <title>MedAssist – AI Symptom Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginPage" class="login-page">
+    <div class="login-bg" aria-hidden="true"></div>
+    <section class="login-shell" aria-label="MedAssist login">
+      <div class="login-intro">
+        <div class="login-brand">
+          <img src="logo.png" class="login-logo" alt="MedAssist logo" />
+          <div>
+            <span class="login-kicker">MedAssist</span>
+            <h1>Symptom guidance when every detail matters.</h1>
+          </div>
+        </div>
+        <p>
+          Sign in to keep your emergency contact ready before using the AI symptom checker.
+        </p>
+        <div class="login-highlights" aria-label="MedAssist benefits">
+          <span>Private on-device checks</span>
+          <span>Emergency SOS contact</span>
+          <span>Nearby care lookup</span>
+        </div>
+      </div>
+
+      <div class="login-box">
+        <button id="themeToggleLogin" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <span class="form-eyebrow">Secure Access</span>
+        <h2>Welcome Back</h2>
+        <p class="login-subtitle">Enter your details to continue to your health dashboard.</p>
+
+        <form id="loginForm" class="login-form">
+          <div class="login-field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="login-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required />
+          </div>
+          <div class="login-field">
+            <label for="userPhone">Your Phone Number</label>
+            <input type="tel" id="userPhone" placeholder="+91 98765 43210" autocomplete="tel" required />
+          </div>
+          <div class="login-field">
+            <label for="familyPhone">Emergency Contact</label>
+            <input type="tel" id="familyPhone" placeholder="Family member phone" autocomplete="tel" required />
+          </div>
+
+          <button id="loginBtn" type="submit" class="btn btn-primary login-submit">Continue</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       DISCLAIMER MODAL (shown on first load)
+  ══════════════════════════════════════════════ -->
+  <div id="disclaimerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
+    <div class="modal-box disclaimer-modal">
+      <div class="modal-icon">⚕️</div>
+      <h2 id="disclaimerTitle">Medical Disclaimer</h2>
+      <div class="disclaimer-body">
+        <p>
+          <strong>MedAssist is not a medical device.</strong> The information provided by this
+          application is for <em>educational and informational purposes only</em> and does not
+          constitute professional medical advice, diagnosis, or treatment.
+        </p>
+        <p>
+          Always seek the advice of a qualified healthcare provider with any questions you may
+          have regarding a medical condition. <strong>Never disregard professional medical advice
+          or delay seeking it</strong> because of something you have read or seen here.
+        </p>
+        <p>
+          In case of a <strong>medical emergency</strong>, call your local emergency services
+          immediately (e.g., 112 / 911 / 108).
+        </p>
+      </div>
+      <label class="checkbox-label" for="acceptDisclaimer">
+        <input type="checkbox" id="acceptDisclaimer" />
+        <span class="checkmark"></span>
+        I have read and understood the above disclaimer
+      </label>
+      <button id="disclaimerAcceptBtn" class="btn btn-primary" disabled>
+        Enter MedAssist
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       ABOUT MODAL
+  ══════════════════════════════════════════════ -->
+  <div id="aboutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-box about-modal">
+      <button class="modal-close" id="aboutClose" aria-label="Close about modal">✕</button>
+      <div class="modal-icon">🩺</div>
+      <h2 id="aboutTitle">About MedAssist</h2>
+      <p class="about-version">Version 1.0.0 · April 2026</p>
+      <div class="about-body">
+        <p>
+          <strong>MedAssist</strong> is a client-side AI symptom checker built with semantic
+          HTML5, modern CSS, and vanilla JavaScript — zero external frameworks.
+        </p>
+        <p>
+          It maps symptoms to possible medical conditions using a structured scoring
+          algorithm, presents confidence levels, urgency tiers, and contextual first-aid
+          guidance — all without sending any data to a server.
+        </p>
+        <hr />
+        <p class="creator-info">
+          <span class="creator-label">Created by</span><br />
+          <strong>Banesh C</strong><br />
+          <br />
+          <a href="mailto:you@example.com">banesh13@gamil.com</a>
+        </p>
+        <p class="tech-stack">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Vanilla JS ES6+</span>
+          <span class="tag">Geolocation API</span>
+          <span class="tag">OpenStreetMap</span>
+        </p>
+      </div>
+      <button class="btn btn-secondary" id="aboutCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SHOW ALL SYMPTOMS MODAL
+  ══════════════════════════════════════════════ -->
+  <div id="allSymptomsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="allSymptomsTitle">
+    <div class="modal-box symptoms-modal">
+      <button class="modal-close" id="allSymptomsClose" aria-label="Close symptoms modal">✕</button>
+      <h2 id="allSymptomsTitle">All Supported Symptoms</h2>
+      <p class="modal-sub">Click any symptom to auto-add it to the checker.</p>
+      <div id="allSymptomsGrid" class="symptoms-grid"></div>
+      <button class="btn btn-secondary" id="allSymptomsCloseBtn">Done</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN APP WRAPPER
+  ══════════════════════════════════════════════ -->
+  <div class="app-wrapper">
+
+    <!-- ─── SIDEBAR ─── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">⚕</span>
+        <span class="brand-text">MedAssist</span>
+      </div>
+
+      <!-- Control Panel -->
+      <nav class="control-panel" aria-label="Control panel">
+        <button class="ctrl-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <span class="ctrl-icon" id="themeIcon">🌙</span>
+          <span class="ctrl-label" id="themeLabel">Dark Mode</span>
+        </button>
+
+        <button class="ctrl-btn" id="modeToggle" aria-label="Switch input mode" title="Switch between Chat and Checkbox">
+          <span class="ctrl-icon">☑</span>
+          <span class="ctrl-label" id="modeLabel">Checkbox Mode</span>
+        </button>
+
+        <button class="ctrl-btn" id="showAllSymptomsBtn" aria-label="Show all supported symptoms" title="View all symptoms">
+          <span class="ctrl-icon">📋</span>
+          <span class="ctrl-label">All Symptoms</span>
+        </button>
+
+        <button class="ctrl-btn" id="aboutBtn" aria-label="About MedAssist" title="About">
+          <span class="ctrl-icon">ℹ️</span>
+          <span class="ctrl-label">About</span>
+        </button>
+      </nav>
+
+      <!-- Persistent Disclaimer -->
+      <div class="sidebar-disclaimer" role="note">
+        <p>⚠️ <strong>Not a substitute</strong> for professional medical advice. For emergencies, call <strong>108</strong>.</p>
+      </div>
+
+      <!-- SOS -->
+      <button id="logoutBtn" class="btn btn-secondary" style="margin-bottom:10px;">Logout</button>
+      <button class="sos-btn" id="sosBtn" aria-label="Emergency SOS">
+        <span class="sos-pulse"></span>
+        🚨 Emergency SOS
+      </button>
+    </aside>
+
+    <!-- Sidebar toggle for mobile -->
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Page Header -->
+      <header class="page-header">
+        <div class="header-left">
+          <h1 class="page-title">Symptom Checker</h1>
+          <p class="page-subtitle">Describe your symptoms and get preliminary health insights</p>
+        </div>
+        <div class="header-badge">
+          <span class="badge-dot"></span> AI-Powered
+        </div>
+      </header>
+
+      <!-- ─── CHAT MODE ─── -->
+      <section id="chatSection" class="input-section card" aria-label="Chat input">
+        <div class="section-header">
+          <span class="section-icon">💬</span>
+          <h2>Chat with MedAssist</h2>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chatWindow" role="log" aria-live="polite" aria-label="Chat conversation">
+          <!-- Messages injected by JS -->
+        </div>
+
+        <!-- Input Row -->
+        <div class="chat-input-row">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="chatInput"
+              class="chat-input"
+              placeholder='e.g. "fever, headache, sore throat"'
+              autocomplete="off"
+              aria-label="Type your symptoms"
+            />
+            <span class="input-hint">Separate symptoms with commas</span>
+          </div>
+          <button class="btn btn-primary send-btn" id="sendBtn" aria-label="Analyze symptoms">
+            <span class="btn-text">Analyze</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </div>
+        <button class="btn btn-ghost clear-btn" id="clearChatBtn">Clear Chat</button>
+      </section>
+
+      <!-- ─── CHECKBOX MODE ─── -->
+      <section id="checkboxSection" class="input-section card hidden" aria-label="Checkbox symptom selection">
+        <div class="section-header">
+          <span class="section-icon">☑️</span>
+          <h2>Select Your Symptoms</h2>
+        </div>
+        <p class="section-sub">Choose all symptoms that apply, grouped by body region.</p>
+
+        <!-- Selected symptoms pills -->
+        <div class="selected-pills" id="selectedPills" aria-live="polite" aria-label="Selected symptoms"></div>
+
+        <!-- Symptom groups -->
+        <div id="symptomGroups" class="symptom-groups"></div>
+
+        <div class="checkbox-actions">
+          <button class="btn btn-primary" id="analyzeCheckboxBtn">Analyze Selected</button>
+          <button class="btn btn-ghost" id="clearCheckboxBtn">Clear All</button>
+        </div>
+      </section>
+
+      <!-- ─── RESULTS ─── -->
+      <section id="resultsSection" class="results-section hidden" aria-label="Analysis results" aria-live="polite">
+
+        <!-- Loading -->
+        <div id="loadingIndicator" class="loading-card card hidden">
+          <div class="loader-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="loading-text">Analyzing your symptoms…</p>
+        </div>
+
+        <!-- Results content -->
+        <div id="resultsContent" class="hidden">
+
+          <!-- Summary banner -->
+          <div class="results-header card" id="resultsBanner">
+            <div class="results-meta">
+              <span class="results-title">Analysis Complete</span>
+              <span class="results-timestamp" id="resultsTimestamp"></span>
+            </div>
+            <div class="matched-symptoms-row" id="matchedSymptomsRow"></div>
+          </div>
+
+          <!-- Conditions list -->
+          <div class="conditions-grid" id="conditionsGrid"></div>
+
+          <!-- First aid -->
+          <div id="firstAidSection" class="card first-aid-card hidden">
+            <h3>🩹 First Aid Suggestions</h3>
+            <ul id="firstAidList"></ul>
+          </div>
+
+          <!-- Map section -->
+          <div id="mapSection" class="card map-card hidden">
+            <div class="map-header">
+              <h3>🏥 Nearby Medical Facilities</h3>
+              <button class="btn btn-ghost btn-sm" id="locateBtn">📍 Detect My Location</button>
+            </div>
+            <p id="mapStatus" class="map-status">Allow location access to find hospitals near you.</p>
+            <div id="mapFrame" class="map-frame"></div>
+            <div id="nearbyHospitals" class="nearby-hospitals" aria-live="polite"></div>
+          </div>
+
+          <!-- New analysis -->
+          <button class="btn btn-secondary new-analysis-btn" id="newAnalysisBtn">Start New Analysis</button>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /.app-wrapper -->
+
+  <!-- Backdrop for mobile sidebar -->
+  <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
